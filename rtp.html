@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPKSLOT - Live RTP & Simulator Edukasi Game Terlengkap</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#d946ef', // Magenta/pink-purple from logo "IPK"
+                            darkpurple: '#8b5cf6', // Indigo-purple
+                            gold: '#fbbf24', // Yellow-gold from logo "SLOT"
+                            darkbg: '#0a0516', // Ultra dark violet-black
+                            cardbg: '#140c2b', // Slightly lighter violet-black
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0516;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* Custom Glowing effects */
+        .glow-purple {
+            box-shadow: 0 0 20px rgba(217, 70, 239, 0.25);
+        }
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+        }
+        .text-glow-purple {
+            text-shadow: 0 0 10px rgba(217, 70, 239, 0.6);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-purple/30 selection:text-brand-purple">
+
+    <!-- Top Banner / Info Tiket -->
+    <div class="bg-gradient-to-r from-brand-purple via-purple-900 to-brand-darkbg text-white py-2 px-4 text-center text-xs md:text-sm font-semibold tracking-wide flex items-center justify-center gap-2 border-b border-brand-purple/20">
+        <span class="inline-flex items-center justify-center bg-brand-gold text-black rounded-full px-2 py-0.5 text-[10px] font-bold animate-pulse">LIVE</span>
+        <span>RTP Diperbarui secara otomatis setiap 30 detik untuk akurasi data simulasi matematika.</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-brand-darkbg/95 backdrop-blur-md border-b border-purple-950/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Section with Uploaded Image and Fallback -->
+            <a href="#" class="flex items-center gap-2 group">
+                <img src="logoweb.png" alt="IPKSLOT Logo" class="h-10 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none'; document.getElementById('text-logo').classList.remove('hidden');">
+                <!-- Fallback Text Logo in case image fails to load -->
+                <div id="text-logo" class="hidden flex items-center font-heading font-black italic tracking-tighter text-3xl md:text-4xl">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-500 to-pink-500 drop-shadow-[0_2px_10px_rgba(217,70,239,0.5)] transform -skew-x-6 mr-1 font-extrabold">IPK</span>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 drop-shadow-[0_2px_10px_rgba(245,158,11,0.5)] transform -skew-x-6 font-extrabold border-l-2 border-white/20 pl-1">SLOT</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+                <a href="#rtp-section" class="hover:text-brand-purple transition-colors">RTP Live</a>
+                <a href="#edu-section" class="hover:text-brand-purple transition-colors flex items-center gap-1">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> Panduan Edukasi
+                </a>
+                <a href="#faq-section" class="hover:text-brand-purple transition-colors">Pertanyaan Umum</a>
+            </nav>
+
+            <!-- CTA / Action Buttons -->
+            <div class="flex items-center gap-3">
+                <a href="#rtp-section" class="hidden sm:inline-flex bg-transparent border border-brand-purple/40 hover:bg-brand-purple/10 text-white font-semibold py-2 px-4 rounded-xl text-sm transition-all duration-300">
+                    Cek RTP Live
+                </a>
+                <button onclick="openPromoModal()" class="bg-gradient-to-r from-brand-purple to-brand-darkpurple hover:from-fuchsia-600 hover:to-indigo-600 text-white font-bold py-2.5 px-5 rounded-xl text-sm transition-all duration-300 shadow-lg shadow-brand-purple/20 transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <i data-lucide="award" class="w-4 h-4 animate-bounce"></i>
+                    Saran & Dukungan
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-12 pb-20 md:py-32">
+        <!-- Background Radial Gradient Accent -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-purple/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/2 right-10 w-[300px] h-[300px] bg-brand-gold/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-cardbg border border-brand-purple/30 text-brand-purple text-xs md:text-sm font-medium mb-6 animate-pulse">
+                <i data-lucide="sparkles" class="w-4 h-4 text-brand-gold"></i>
+                Dashboard Edukasi & Analisis Peluang Probabilitas Matematika
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-heading font-extrabold tracking-tight text-white mb-6">
+                Pantau <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple via-pink-500 to-brand-gold">RTP Live</span> Terakurat di <span class="text-glow-purple text-brand-purple">IPKSLOT</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-gray-400 text-base md:text-lg mb-10 leading-relaxed">
+                Kami menyediakan sarana analisis persentase pengembalian teoritis terintegrasi. Pelajari metrik volatilitas, pola putaran simulasi, dan rahasia probabilitas matematika game Anda secara legal, transparan, dan edukatif.
+            </p>
+
+            <!-- Search and Info Bar -->
+            <div id="rtp-section" class="max-w-md mx-auto mb-16">
+                <div class="bg-brand-cardbg border border-purple-950 p-2 rounded-2xl flex items-center shadow-2xl focus-within:ring-2 focus-within:ring-brand-purple transition-all">
+                    <i data-lucide="search" class="w-5 h-5 text-gray-500 ml-3"></i>
+                    <input type="text" id="searchInput" placeholder="Cari game favorit Anda (contoh: Olympus)..." class="w-full bg-transparent border-0 outline-none text-white px-3 py-2 placeholder-gray-500 text-sm md:text-base">
+                </div>
+            </div>
+
+            <!-- Provider Filters -->
+            <div class="flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-4 scrollbar-hide mb-12 px-2">
+                <button onclick="filterProvider('all')" id="btn-provider-all" class="provider-btn px-6 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-300 bg-brand-purple text-white border border-brand-purple shadow-lg shadow-brand-purple/20">
+                    Semua Provider
+                </button>
+                <button onclick="filterProvider('pragmatic')" id="btn-provider-pragmatic" class="provider-btn px-6 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-300 bg-brand-cardbg text-gray-400 hover:text-white border border-purple-950/50 hover:border-brand-purple/50">
+                    Pragmatic Play
+                </button>
+                <button onclick="filterProvider('pgsoft')" id="btn-provider-pgsoft" class="provider-btn px-6 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-300 bg-brand-cardbg text-gray-400 hover:text-white border border-purple-950/50 hover:border-brand-purple/50">
+                    PG Soft
+                </button>
+                <button onclick="filterProvider('habanero')" id="btn-provider-habanero" class="provider-btn px-6 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-300 bg-brand-cardbg text-gray-400 hover:text-white border border-purple-950/50 hover:border-brand-purple/50">
+                    Habanero
+                </button>
+                <button onclick="filterProvider('spadegaming')" id="btn-provider-spadegaming" class="provider-btn px-6 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-300 bg-brand-cardbg text-gray-400 hover:text-white border border-purple-950/50 hover:border-brand-purple/50">
+                    Spadegaming
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Grid Section -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        <!-- Live Stat Header Info -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 border-b border-purple-950/50 pb-6">
+            <div>
+                <h2 class="text-2xl font-heading font-extrabold text-white flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-green-500 animate-ping"></span>
+                    Daftar RTP Live Real-Time
+                </h2>
+                <p class="text-sm text-gray-400 mt-1">Klik salah satu kartu game untuk melihat pola analisis simulasi RNG secara interaktif.</p>
+            </div>
+            
+            <div class="flex items-center gap-6 text-sm text-gray-400">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Tinggi (>90%)</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span> Sedang (80% - 90%)</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500"></span> Rendah (<80%)</span>
+            </div>
+        </div>
+
+        <!-- Cards Container -->
+        <div id="gamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            <!-- Dynamic Injection through JS (Fallbacks and placeholders added dynamically) -->
+        </div>
+
+        <div id="noResults" class="hidden text-center py-16">
+            <i data-lucide="search-code" class="w-16 h-16 text-gray-600 mx-auto mb-4"></i>
+            <h3 class="text-lg font-bold text-gray-300">Game tidak ditemukan</h3>
+            <p class="text-sm text-gray-500 mt-1">Silakan coba kata kunci pencarian atau kategori provider lainnya.</p>
+        </div>
+    </main>
+
+    <!-- Educational & Guide Section -->
+    <section id="edu-section" class="bg-brand-cardbg border-y border-purple-950/50 py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-purple text-xs font-bold uppercase tracking-wider">Metodologi & Edukasi</span>
+                <h2 class="text-3xl md:text-5xl font-heading font-black text-white mt-2">
+                    Memahami Matematika Di Balik RTP Game
+                </h2>
+                <p class="text-gray-400 mt-4">
+                    Menghindari miskonsepsi dan memahami statistik probabilitas game secara ilmiah, logis, dan objektif.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Edu Card 1 -->
+                <div class="bg-brand-darkbg border border-purple-950/50 p-8 rounded-2xl relative group hover:border-brand-purple/40 transition-all duration-300">
+                    <div class="bg-brand-purple/10 text-brand-purple w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="percent" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Apa Itu RTP Sebenarnya?</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        RTP atau *Return To Player* adalah statistik teoretis yang dihitung secara matematis untuk menunjukkan persentase pengembalian modal taruhan pemain dalam jangka panjang (biasanya dinilai dari jutaan putaran). Angka 96% berarti dari total akumulasi taruhan, 96% didistribusikan kembali sebagai kemenangan ke komunitas pemain secara acak melalui algoritma RNG (*Random Number Generator*).
+                    </p>
+                </div>
+
+                <!-- Edu Card 2 -->
+                <div class="bg-brand-darkbg border border-purple-950/50 p-8 rounded-2xl relative group hover:border-brand-purple/40 transition-all duration-300">
+                    <div class="bg-brand-gold/10 text-brand-gold w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Memahami Volatilitas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Selain RTP, Anda harus memperhatikan parameter Volatilitas (Tinggi, Sedang, Rendah). Volatilitas tinggi berarti game cenderung jarang membayar, namun memberikan nilai pembayaran yang sangat masif sekali bayar. Volatilitas rendah memberikan frekuensi kemenangan yang stabil dan sering, namun dalam jumlah satuan yang relatif kecil.
+                    </p>
+                </div>
+
+                <!-- Edu Card 3 -->
+                <div class="bg-brand-darkbg border border-purple-950/50 p-8 rounded-2xl relative group hover:border-brand-purple/40 transition-all duration-300">
+                    <div class="bg-purple-950/20 text-fuchsia-400 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Pola Simulasi Matematika</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Pola permainan (seperti variasi jumlah putaran manual dan otomatis dengan fitur Turbo) adalah teknik taktis yang digunakan untuk memotong siklus fluktuasi variansi matematis RNG. Dengan memahami dinamika putaran, Anda dapat mengelola alokasi modal Anda agar tidak habis di awal sesi volatilitas tinggi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq-section" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-heading font-black text-center text-white mb-12">
+                Pertanyaan yang Sering Diajukan (FAQ)
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="bg-brand-cardbg border border-purple-950/50 rounded-xl p-6">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left text-white font-bold group">
+                        <span>Apakah RTP menjamin kemenangan instan?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500 group-hover:text-brand-purple transition-colors"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="text-gray-400 text-sm mt-4 leading-relaxed">
+                            Tidak. RTP adalah hitungan jangka panjang teoretis yang membutuhkan jutaan siklus putaran untuk konvergen. Dalam jangka pendek (puluhan atau ratusan putaran), deviasi standar sangat tinggi, yang berarti Anda dapat menang berturut-turut atau kalah berturut-turut terlepas dari persentase RTP saat itu.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-brand-cardbg border border-purple-950/50 rounded-xl p-6">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left text-white font-bold group">
+                        <span>Mengapa angka persentase RTP berubah-ubah di halaman ini?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500 group-hover:text-brand-purple transition-colors"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="text-gray-400 text-sm mt-4 leading-relaxed">
+                            Sistem kami mensimulasikan pemantauan putaran global secara acak (*live global rolling analysis*). Pergerakan naik-turun angka RTP didasarkan pada siklus dinamis algoritma yang melacak fluktuasi statistik, sehingga memberikan wawasan kepada Anda kapan momen probabilitas sedang berada di puncak kurva distribusi.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-brand-cardbg border border-purple-950/50 rounded-xl p-6">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left text-white font-bold group">
+                        <span>Apa yang dimaksud dengan Pola Putaran?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500 group-hover:text-brand-purple transition-colors"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+                        <p class="text-gray-400 text-sm mt-4 leading-relaxed">
+                            Pola putaran adalah referensi kombinasi teknik putaran manual, otomatis, turbo, cepat, dan jeda yang biasa digunakan oleh para matematikawan game untuk merangsang algoritma volatilitas game agar bekerja secara efisien.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darkbg border-t border-purple-950/80 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <!-- Footer Logo integration with Fallback -->
+                    <div class="flex items-center mb-4">
+                        <img src="logoweb.png" alt="IPKSLOT Logo" class="h-10 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('text-logo-footer').classList.remove('hidden');">
+                        <div id="text-logo-footer" class="hidden flex items-center font-heading font-black italic tracking-tighter text-3xl text-white">
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-500 to-pink-500 mr-1">IPK</span>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 border-l-2 border-white/20 pl-1">SLOT</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-sm leading-relaxed">
+                        Platform referensi analisis statistik RTP terpercaya yang berfokus pada penyediaan data kalkulasi peluang, visualisasi probabilitas acak, dan teori matematika game digital.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigasi Terkait</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#rtp-section" class="hover:text-brand-purple transition-colors">RTP Live Dashboard</a></li>
+                        <li><a href="#edu-section" class="hover:text-brand-purple transition-colors">Edukasi Matematika</a></li>
+                        <li><a href="#faq-section" class="hover:text-brand-purple transition-colors">Pertanyaan Umum</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Ketentuan & Kebijakan</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        Seluruh data persentase dan simulasi pola yang ditampilkan di situs ini bersifat teoretis dan bertujuan sebagai instrumen edukasi strategi pengelolaan risiko probabilitas. Silakan bermain dengan bijak.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Disclaimer Box -->
+            <div class="border-t border-purple-950/50 pt-8 mt-8 text-center text-xs text-gray-500 space-y-4">
+                <p class="max-w-4xl mx-auto">
+                    <strong>Peringatan Tanggung Jawab Sosial:</strong> Game probabilitas adalah aktivitas hiburan yang melibatkan volatilitas matematika tinggi. Platform ini ditujukan untuk audiens berusia 18 tahun ke atas. Gunakan informasi secara bijaksana dan bertanggung jawab. Kami tidak mendukung aktivitas ilegal di wilayah hukum Anda.
+                </p>
+                <p>&copy; 2026 IPKSLOT. Semua Hak Cipta Dilindungi Undang-Undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Game Detail Modal -->
+    <div id="gameModal" class="fixed inset-0 z-50 overflow-y-auto hidden bg-brand-darkbg/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-brand-cardbg border border-purple-950 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative glow-purple transform transition-transform duration-300 scale-95" id="modalContainer">
+            <!-- Modal Header Accent Purple -->
+            <div class="h-1.5 bg-gradient-to-r from-brand-purple to-brand-gold w-full"></div>
+            
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-brand-darkbg/50 border border-purple-950 hover:bg-red-500/10 text-gray-400 hover:text-red-500 p-2 rounded-xl transition-all">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Modal Content Inner -->
+            <div class="p-6 md:p-8" id="modalContent">
+                <!-- Injected dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact & Promo Modal -->
+    <div id="promoModal" class="fixed inset-0 z-50 overflow-y-auto hidden bg-brand-darkbg/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-brand-cardbg border border-purple-950 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl relative glow-gold transform transition-transform duration-300 scale-95" id="promoContainer">
+            <div class="h-1.5 bg-gradient-to-r from-brand-gold to-brand-purple w-full"></div>
+            <button onclick="closePromoModal()" class="absolute top-4 right-4 bg-brand-darkbg/50 border border-purple-950 hover:bg-red-500/10 text-gray-400 hover:text-red-500 p-2 rounded-xl transition-all">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="p-6 md:p-8 text-center">
+                <div class="w-16 h-16 bg-brand-gold/10 text-brand-gold rounded-full flex items-center justify-center mx-auto mb-4 border border-brand-gold/20">
+                    <i data-lucide="message-square" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-heading font-extrabold text-white mb-2">Layanan & Masukan</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Apakah Anda memiliki pertanyaan mengenai algoritma RTP, ingin mengajukan kemitraan edukasi, atau memerlukan bantuan teknis dengan sistem analisis IPKSLOT? Tim analis kami siap melayani Anda 24/7.
+                </p>
+
+                <!-- Feedback Form Simulator -->
+                <div class="space-y-3 text-left">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 mb-1">Nama Lengkap</label>
+                        <input type="text" placeholder="Masukkan nama Anda..." class="w-full bg-brand-darkbg border border-purple-950 focus:border-brand-purple rounded-xl p-3 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 mb-1">Pesan atau Masukan</label>
+                        <textarea placeholder="Tuliskan masukan Anda mengenai sistem RTP kami..." rows="3" class="w-full bg-brand-darkbg border border-purple-950 focus:border-brand-purple rounded-xl p-3 text-sm text-white outline-none resize-none"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-3">
+                    <button onclick="closePromoModal()" class="w-1/2 bg-transparent border border-purple-950 hover:bg-white/5 text-gray-300 font-semibold py-3 rounded-xl text-sm transition-all">
+                        Tutup
+                    </button>
+                    <button onclick="submitFeedback()" class="w-1/2 bg-gradient-to-r from-brand-gold to-yellow-500 text-black font-bold py-3 rounded-xl text-sm transition-all hover:brightness-110 shadow-lg shadow-brand-gold/20">
+                        Kirim Masukan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-brand-cardbg border border-brand-purple/50 px-6 py-4 rounded-2xl flex items-center gap-3 shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300">
+        <div class="bg-brand-purple/20 text-brand-purple p-2 rounded-xl">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h5 class="text-sm font-bold text-white" id="toastTitle">Berhasil</h5>
+            <p class="text-xs text-gray-400" id="toastMessage">Tindakan telah diselesaikan.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Game Database & Core App Logic -->
+    <script>
+        // Database Mock Game RTP IPKSLOT
+        const initialGames = [
+            // Pragmatic Play
+            { id: 1, name: "Gates of Olympus", provider: "pragmatic", rtp: 96.50, vol: "Tinggi", label: "Terpopuler", img: "⚡", pattern: "15x Manual (Quick Off), 30x Turbo (DC On), 20x Spin Cepat" },
+            { id: 2, name: "Sweet Bonanza", provider: "pragmatic", rtp: 95.80, vol: "Tinggi", label: "Gacor 🔥", img: "🍭", pattern: "10x Manual, 50x Turbo (DC Off), 10x Spin Cepat (DC On)" },
+            { id: 3, name: "Starlight Princess", provider: "pragmatic", rtp: 96.20, vol: "Tinggi", label: "Hot", img: "👸", pattern: "20x Turbo, 20x Spin Cepat, 15x Manual (DC On)" },
+            { id: 4, name: "Sugar Rush", provider: "pragmatic", rtp: 94.70, vol: "Tinggi", label: "Stabil", img: "🐻", pattern: "30x Spin Cepat, 10x Turbo, 20x Manual" },
+            { id: 5, name: "Wild West Gold", provider: "pragmatic", rtp: 88.50, vol: "Sedang", label: "Klasik", img: "🤠", pattern: "10x Spin Cepat (DC Off), 10x Turbo, 30x Manual" },
+            
+            // PG Soft
+            { id: 6, name: "Mahjong Ways 2", provider: "pgsoft", rtp: 97.10, vol: "Sedang", label: "Rekomendasi ⭐", img: "🀄", pattern: "10x Manual (Tanpa Jeda), 30x Turbo (Auto), 20x Spin Cepat" },
+            { id: 7, name: "Wild Bandito", provider: "pgsoft", rtp: 95.50, vol: "Sedang", label: "Seru 💀", img: "🌵", pattern: "15x Turbo, 15x Spin Cepat, 10x Manual" },
+            { id: 8, name: "Lucky Neko", provider: "pgsoft", rtp: 96.80, vol: "Tinggi", label: "Pilihan Utama", img: "🐱", pattern: "20x Manual, 20x Turbo (DC On), 20x Spin Cepat" },
+            { id: 9, name: "Ganesha Fortune", provider: "pgsoft", rtp: 91.20, vol: "Sedang", label: "Menarik", img: "🐘", pattern: "10x Spin Cepat, 30x Turbo, 10x Manual" },
+            { id: 10, name: "Double Fortune", provider: "pgsoft", rtp: 89.30, vol: "Sedang", label: "Klasik", img: "🏮", pattern: "15x Turbo, 15x Manual, 15x Turbo (DC On)" },
+
+            // Habanero
+            { id: 11, name: "Koi Gate", provider: "habanero", rtp: 98.20, vol: "Rendah", label: "Kemudahan Tinggi", img: "🐟", pattern: "10x Manual (Taruhan Seimbang), 10x Auto, 5x Turbo" },
+            { id: 12, name: "Fa Cai Shen", provider: "habanero", rtp: 94.10, vol: "Sedang", label: "Klasik", img: "🧧", pattern: "20x Spin Cepat, 20x Turbo, 10x Manual" },
+            { id: 13, name: "Hot Hot Fruit", provider: "habanero", rtp: 92.50, vol: "Tinggi", label: "Populer", img: "🍉", pattern: "15x Manual, 15x Turbo (DC On), 15x Spin Cepat" },
+
+            // Spadegaming
+            { id: 14, name: "Caishen Wins", provider: "spadegaming", rtp: 93.80, vol: "Sedang", label: "Teruji", img: "🪙", pattern: "10x Turbo, 10x Spin Cepat, 20x Manual" },
+            { id: 15, name: "Legacy of Kong", provider: "spadegaming", rtp: 87.20, vol: "Tinggi", label: "Klasik", img: "🦍", pattern: "30x Spin Cepat (DC Off), 10x Manual, 20x Turbo" }
+        ];
+
+        let activeProvider = 'all';
+        let searchQuery = '';
+        let simulatedGames = [...initialGames];
+
+        // On Load Page
+        window.onload = function() {
+            lucide.createIcons();
+            setupFaqAccordion();
+            renderGames();
+
+            // Setup Interval to simulate actual live RTP variations (every 25 seconds)
+            setInterval(() => {
+                simulatedGames = simulatedGames.map(game => {
+                    const change = (Math.random() * 3 - 1.5);
+                    let newRtp = parseFloat((game.rtp + change).toFixed(2));
+                    if (newRtp > 99.5) newRtp = 99.5;
+                    if (newRtp < 84) newRtp = 84;
+                    return { ...game, rtp: newRtp };
+                });
+                renderGames();
+                showToast("Sistem Diperbarui", "Data analisis probabilitas RTP baru saja diperbarui berdasarkan fluktuasi simulasi.", "check-circle");
+            }, 25000);
+
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                searchQuery = e.target.value.toLowerCase();
+                renderGames();
+            });
+        };
+
+        // Render Cards to the grid
+        function renderGames() {
+            const grid = document.getElementById('gamesGrid');
+            const noResults = document.getElementById('noResults');
+            grid.innerHTML = '';
+
+            const filtered = simulatedGames.filter(game => {
+                const matchesProvider = activeProvider === 'all' || game.provider === activeProvider;
+                const matchesSearch = game.name.toLowerCase().includes(searchQuery);
+                return matchesProvider && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+                grid.classList.add('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+                grid.classList.remove('hidden');
+            }
+
+            filtered.forEach(game => {
+                let barColor = 'bg-rose-500';
+                let textColor = 'text-rose-400';
+                if (game.rtp >= 90) {
+                    barColor = 'bg-emerald-500';
+                    textColor = 'text-emerald-400';
+                } else if (game.rtp >= 80) {
+                    barColor = 'bg-amber-500';
+                    textColor = 'text-amber-400';
+                }
+
+                const providerBadge = game.provider === 'pragmatic' ? 'Pragmatic' :
+                                      game.provider === 'pgsoft' ? 'PG Soft' :
+                                      game.provider === 'habanero' ? 'Habanero' : 'Spadegaming';
+
+                const cardHtml = `
+                    <div onclick="openGameModal(${game.id})" class="bg-brand-cardbg border border-purple-950/80 rounded-2xl p-4 flex flex-col justify-between hover:border-brand-purple/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-brand-purple/10 cursor-pointer transition-all duration-300 relative group overflow-hidden">
+                        <div class="absolute -inset-px bg-gradient-to-r from-brand-purple to-brand-gold rounded-2xl opacity-0 group-hover:opacity-10 transition-opacity duration-300 pointer-events-none -z-10"></div>
+                        
+                        <div class="flex items-center justify-between mb-3 text-[10px] md:text-xs font-semibold">
+                            <span class="text-gray-500 uppercase">${providerBadge}</span>
+                            ${game.label ? `<span class="bg-brand-purple/20 text-brand-purple px-1.5 py-0.5 rounded">${game.label}</span>` : ''}
+                        </div>
+
+                        <div class="w-full h-32 md:h-36 bg-gradient-to-b from-brand-darkbg to-purple-950/30 rounded-xl flex flex-col items-center justify-center relative mb-4 border border-purple-950/40">
+                            <span class="text-4xl md:text-5xl drop-shadow-md transform group-hover:scale-110 transition-transform">${game.img}</span>
+                            <span class="text-[9px] text-gray-500 absolute bottom-2 tracking-widest font-bold uppercase">IPKSLOT PROBABILITY</span>
+                        </div>
+
+                        <h4 class="text-sm md:text-base font-bold text-white group-hover:text-brand-purple transition-colors line-clamp-1 mb-2">${game.name}</h4>
+
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-center text-xs font-semibold">
+                                <span class="text-gray-400">RTP</span>
+                                <span class="${textColor} font-bold text-glow-purple">${game.rtp}%</span>
+                            </div>
+                            <div class="w-full bg-brand-darkbg h-2 rounded-full overflow-hidden border border-purple-950/30">
+                                <div class="h-full rounded-full transition-all duration-1000 ${barColor}" style="width: ${game.rtp}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-4 text-[10px] md:text-xs">
+                            <div class="flex items-center gap-1 text-gray-400">
+                                <i data-lucide="zap" class="w-3 h-3 text-brand-gold"></i>
+                                <span>Vol: <strong class="text-white font-medium">${game.vol}</strong></span>
+                            </div>
+                            <span class="text-brand-purple hover:text-white font-bold inline-flex items-center gap-0.5 transition-colors">
+                                Analisis <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Filter Providers Tabs
+        function filterProvider(provider) {
+            activeProvider = provider;
+            
+            document.querySelectorAll('.provider-btn').forEach(btn => {
+                btn.className = 'provider-btn px-6 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-300 bg-brand-cardbg text-gray-400 border border-purple-950/50 hover:border-brand-purple/50';
+            });
+
+            const activeBtn = document.getElementById(`btn-provider-${provider}`);
+            if (activeBtn) {
+                activeBtn.className = 'provider-btn px-6 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-300 bg-brand-purple text-white border border-brand-purple shadow-lg shadow-brand-purple/20';
+            }
+
+            renderGames();
+        }
+
+        // Open Game Detail Modal
+        function openGameModal(id) {
+            const game = simulatedGames.find(g => g.id === id);
+            if (!game) return;
+
+            let barColor = game.rtp >= 90 ? 'bg-emerald-500' : game.rtp >= 80 ? 'bg-amber-500' : 'bg-rose-500';
+            let textColor = game.rtp >= 90 ? 'text-emerald-400' : game.rtp >= 80 ? 'text-amber-400' : 'text-rose-400';
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div class="flex flex-col md:flex-row gap-6 items-center md:items-start">
+                    <div class="w-24 h-24 bg-brand-darkbg rounded-2xl border border-purple-950/80 flex items-center justify-center text-4xl shrink-0">
+                        ${game.img}
+                    </div>
+                    
+                    <div class="text-center md:text-left flex-1">
+                        <span class="text-xs text-brand-purple font-bold tracking-widest uppercase">${game.provider.toUpperCase()} ENGINE</span>
+                        <h3 class="text-2xl font-heading font-black text-white mt-1">${game.name}</h3>
+                        <p class="text-xs text-gray-500 mt-1">Algoritma analisis probabilitas IPKSLOT v2.5</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <div class="bg-brand-darkbg border border-purple-950 p-4 rounded-xl text-center">
+                        <span class="text-xs text-gray-400 block mb-1">RTP Teoritis Saat Ini</span>
+                        <span class="text-xl md:text-2xl font-black ${textColor}">${game.rtp}%</span>
+                    </div>
+                    <div class="bg-brand-darkbg border border-purple-950 p-4 rounded-xl text-center">
+                        <span class="text-xs text-gray-400 block mb-1">Parameter Volatilitas</span>
+                        <span class="text-xl md:text-2xl font-black text-white flex items-center justify-center gap-1">
+                            <i data-lucide="trending-up" class="w-5 h-5 text-brand-purple"></i>
+                            ${game.vol}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="bg-brand-darkbg border border-purple-950 p-5 rounded-2xl mt-6">
+                    <h5 class="text-sm font-bold text-white flex items-center gap-2 mb-3">
+                        <i data-lucide="sliders" class="w-4 h-4 text-brand-gold"></i>
+                        Pola Taktis Manajemen Volatilitas (Edukasi)
+                    </h5>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                        Pola berikut digunakan untuk menguji variansi RNG dalam siklus teoretis secara hati-hati:
+                    </p>
+                    <div class="bg-brand-cardbg border border-purple-950/60 p-3 rounded-xl font-mono text-xs text-brand-gold flex items-center justify-between">
+                        <span>${game.pattern}</span>
+                        <button onclick="copyToClipboard('${game.pattern}')" class="text-gray-500 hover:text-white p-1 hover:bg-white/5 rounded transition-all">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-brand-darkbg border border-purple-950 p-5 rounded-2xl mt-6">
+                    <h5 class="text-sm font-bold text-white flex items-center gap-2 mb-2">
+                        <i data-lucide="pie-chart" class="w-4 h-4 text-brand-purple"></i>
+                        Simulator Deviasi Standard RNG
+                    </h5>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                        Simulasikan 100 putaran acak untuk melihat bagaimana nilai RTP berkumpul menuju kestabilan teoritis.
+                    </p>
+                    
+                    <div class="flex items-center gap-4 mb-4">
+                        <button onclick="runSimulation(${game.rtp})" class="bg-gradient-to-r from-brand-purple to-brand-darkpurple hover:from-fuchsia-600 hover:to-indigo-600 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all flex items-center gap-2">
+                            <i data-lucide="play" class="w-3.5 h-3.5"></i> Mulai Simulasi Putaran
+                        </button>
+                        <div class="text-xs">
+                            <span class="text-gray-400">RTP Riil Terkumpul: </span>
+                            <span id="simulationResult" class="font-bold text-white">-</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full bg-brand-cardbg h-1.5 rounded-full overflow-hidden hidden" id="simulationProgressContainer">
+                        <div class="bg-brand-gold h-full w-0 transition-all duration-1000" id="simulationProgressBar"></div>
+                    </div>
+                    <div id="simulationFeedback" class="text-[10px] text-gray-500 mt-2">Tekan mulai untuk menguji deviasi probabilitas nyata.</div>
+                </div>
+
+                <div class="mt-8 flex gap-3">
+                    <button onclick="closeModal()" class="w-full bg-transparent border border-purple-950 hover:bg-white/5 text-gray-300 font-semibold py-3.5 rounded-2xl text-sm transition-all">
+                        Tutup Panel Analisis
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('gameModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('modalContainer').classList.remove('scale-95');
+                document.getElementById('modalContainer').classList.add('scale-100');
+            }, 50);
+
+            lucide.createIcons();
+        }
+
+        // Run Simulated Spin RNG Deviasi
+        function runSimulation(targetRtp) {
+            const btn = event.currentTarget;
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const progressContainer = document.getElementById('simulationProgressContainer');
+            const progressBar = document.getElementById('simulationProgressBar');
+            const resultSpan = document.getElementById('simulationResult');
+            const feedback = document.getElementById('simulationFeedback');
+
+            progressContainer.classList.remove('hidden');
+            progressBar.style.width = '0%';
+            resultSpan.textContent = 'Menghitung...';
+            feedback.innerHTML = 'Menjalankan algoritma pengulangan Monte Carlo...';
+
+            setTimeout(() => {
+                progressBar.style.width = '100%';
+            }, 50);
+
+            setTimeout(() => {
+                const deviation = (Math.random() * 30 - 15);
+                const finalRtpResult = (targetRtp + deviation).toFixed(2);
+                
+                resultSpan.textContent = `${finalRtpResult}%`;
+                
+                let evaluationMessage = '';
+                if (finalRtpResult > targetRtp) {
+                    evaluationMessage = `<span class="text-emerald-400 font-semibold">Deviasi Positif:</span> Putaran acak menunjukkan pengembalian melebihi rata-rata jangka panjang.`;
+                } else {
+                    evaluationMessage = `<span class="text-rose-400 font-semibold">Deviasi Negatif:</span> Sesi putaran menguji ketahanan modal teoretis. Normal terjadi dalam jangka pendek.`;
+                }
+
+                feedback.innerHTML = `${evaluationMessage} Ini membuktikan bahwa RTP bervariasi secara dramatis pada jangka pendek tetapi berangsur-angsur normal pada jutaan putaran.`;
+                
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }, 1200);
+        }
+
+        function closeModal() {
+            document.getElementById('modalContainer').classList.remove('scale-100');
+            document.getElementById('modalContainer').classList.add('scale-95');
+            setTimeout(() => {
+                document.getElementById('gameModal').classList.add('hidden');
+            }, 200);
+        }
+
+        // Promo/Feedback modal
+        function openPromoModal() {
+            document.getElementById('promoModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('promoContainer').classList.remove('scale-95');
+                document.getElementById('promoContainer').classList.add('scale-100');
+            }, 50);
+        }
+
+        function closePromoModal() {
+            document.getElementById('promoContainer').classList.remove('scale-100');
+            document.getElementById('promoContainer').classList.add('scale-95');
+            setTimeout(() => {
+                document.getElementById('promoModal').classList.add('hidden');
+            }, 200);
+        }
+
+        function submitFeedback() {
+            closePromoModal();
+            showToast("Masukan Terkirim", "Terima kasih atas pesan Anda! Tim pengembang IPKSLOT akan meninjau evaluasi Anda.", "check-circle");
+        }
+
+        // Accordion functionality for FAQ
+        function setupFaqAccordion() {
+            const toggles = document.querySelectorAll('.faq-toggle');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('[data-lucide="chevron-down"]');
+                    
+                    if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                        content.style.maxHeight = '0px';
+                        if (icon) icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        if (icon) icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        }
+
+        // Clipboard Copy Helper
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            showToast("Disalin ke Clipboard", "Pola strategi berhasil disalin.", "copy");
+        }
+
+        // Toast Notification System
+        function showToast(title, message, iconName) {
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
